@@ -57,6 +57,20 @@ else
   FRONTEND_URL="http://13.51.165.52:3000"
 fi
 
+# Load keys from an untracked file. Never commit real keys.
+SECRETS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.env.secrets"
+if [ -f "$SECRETS_FILE" ]; then
+  set -a
+  . "$SECRETS_FILE"
+  set +a
+fi
+for var in SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY TOMORROW_IO_API_KEY OPENAQ_API_KEY AQICN_API_TOKEN; do
+  if [ -z "${!var:-}" ]; then
+    echo "Missing $var. Add it to .env.secrets in the project root (names are listed in backend/.env.example)." >&2
+    exit 1
+  fi
+done
+
 # Install Chromium runtime dependencies on Ubuntu when running on server.
 # Skip silently if sudo without prompt is unavailable.
 if [[ "$MODE" == "server" ]] && command -v apt-get >/dev/null 2>&1; then
@@ -116,9 +130,9 @@ pkill -9 -f "Chromium" > /dev/null 2>&1 || true
 mkdir -p "$PROJECT_ROOT/backend/logs"
 
 # Update frontend .env
-cat > "$PROJECT_ROOT/frontend/.env" << 'EOF'
-VITE_SUPABASE_URL=https://rwzjpuxyaxjymhjkpxrm.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3empwdXh5YXhqeW1oamtweHJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNjU2MzEsImV4cCI6MjA4OTg0MTYzMX0.t51gBkCcxvFG47PRGoBd4rOp1swaTxFCbZLNl_qeAr4
+cat > "$PROJECT_ROOT/frontend/.env" << EOF
+VITE_SUPABASE_URL=${SUPABASE_URL}
+VITE_SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
 EOF
 
 cat >> "$PROJECT_ROOT/frontend/.env" << EOF
@@ -131,20 +145,20 @@ VITE_DEBUG_MODE=false
 EOF
 
 # Update backend .env
-cat > "$PROJECT_ROOT/backend/.env" << 'EOF'
+cat > "$PROJECT_ROOT/backend/.env" << EOF
 APP_ENV=development
 APP_SECRET_KEY=your-secret-key-here
 FRONTEND_LOCAL_URL=http://localhost:3000
 FRONTEND_SERVER_URL=http://13.51.165.52:3000
 FRONTEND_URL=http://13.51.165.52:3000
 FRONTEND_PRODUCTION_URL=https://gigkavach-delta.vercel.app
-SUPABASE_URL=https://rwzjpuxyaxjymhjkpxrm.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3empwdXh5YXhqeW1oamtweHJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNjU2MzEsImV4cCI6MjA4OTg0MTYzMX0.t51gBkCcxvFG47PRGoBd4rOp1swaTxFCbZLNl_qeAr4
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3empwdXh5YXhqeW1oamtweHJtIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDI2NTYzMSwiZXhwIjoyMDg5ODQxNjMxfQ.eoo61p_aP4VH0wRixdGrki_6LZjJw2WBVYXLydgqFxQ
+SUPABASE_URL=${SUPABASE_URL}
+SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
 REDIS_URL=redis://localhost:6379/0
-TOMORROW_IO_API_KEY=MD36I2GcYp3gBoUlnKvdQeHkBJQvTF19
-OPENAQ_API_KEY=885d52c7b9d35c87345de923622c6481fb5be3ec1b2a57952956cd5c386c2f0b
-AQICN_API_TOKEN=ca8e43f08a82415e64b9d84111785b2bf7e8db70
+TOMORROW_IO_API_KEY=${TOMORROW_IO_API_KEY}
+OPENAQ_API_KEY=${OPENAQ_API_KEY}
+AQICN_API_TOKEN=${AQICN_API_TOKEN}
 DCI_POLL_INTERVAL_SECONDS=300
 DCI_TRIGGER_THRESHOLD=65
 DCI_CATASTROPHIC_THRESHOLD=85
@@ -165,7 +179,7 @@ SHIELD_PRO_COVERAGE_PCT=0.70
 LOG_LEVEL=INFO
 LOG_FILE=logs/app.log
 MAPPLS_API_KEY=your-mappls-key-here
-WHATSAPP_PHONE_NUMBER=8792525542
+WHATSAPP_PHONE_NUMBER=${WHATSAPP_PHONE_NUMBER:-91XXXXXXXXXX}
 EOF
 
 # Update whatsapp-bot .env
@@ -175,7 +189,7 @@ BOT_PORT=3001
 DEBUG=false
 LOG_LEVEL=info
 SESSION_DIR=./sessions
-WHATSAPP_PHONE_NUMBER=8792525542
+WHATSAPP_PHONE_NUMBER=${WHATSAPP_PHONE_NUMBER:-91XXXXXXXXXX}
 EOF
 
 echo -e "${GREEN}✅ Environment files configured for $MODE mode${NC}"

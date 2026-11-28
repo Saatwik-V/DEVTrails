@@ -72,6 +72,8 @@ The project was deployed on an **AWS EC2** server for the hackathon. These links
 
 The easiest way to launch the **Frontend**, **Backend**, and **WhatsApp Bot** simultaneously on a Linux/Mac environment.
 
+Create an untracked `.env.secrets` file in the project root with `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `TOMORROW_IO_API_KEY`, `OPENAQ_API_KEY` and `AQICN_API_TOKEN` before running the script.
+
 ```bash
 # 🛡️ Launch the entire GigKavach ecosystem
 chmod +x startup_suite.sh

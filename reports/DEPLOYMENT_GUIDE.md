@@ -139,7 +139,7 @@ Workers should load on dashboard with real data from Supabase.
 ```
 
 To send messages:
-1. Save bot number 8792525542 in your contacts
+1. Save bot number 91XXXXXXXXXX in your contacts
 2. Send message: `HELP` or `JOIN`
 3. Bot should respond immediately
 4. Check terminal logs for `[MESSAGE_RECEIVED]` logs
