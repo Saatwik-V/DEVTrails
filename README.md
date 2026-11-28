@@ -2,12 +2,13 @@
 
 ---
 
+> **Team hackathon project** (this is a fork). **My contribution (V Saatwik):** ML models and fraud detection, plus work across the React frontend, backend integration and the WhatsApp bot.
+
 ## 📋 Table of Contents
 1. [🧠 Project Overview](#-1-project-title--description)
 2. [🛠 Tech Stack](#-2-tech-stack)
 3. [🌐 Live Demo (AWS EC2)](#-3-live-demo-aws-ec2)
 4. [🎥 Demo Video](#-4-demo-video)
-5. [📸 Screenshots](#-5-screenshots)
 6. [🚀 One-Command Setup](#-6-one-command-setup-master-suite)
 7. [🧩 Local Setup (Failsafe)](#-7-local-setup-failsafe)
 8. [🧪 API Endpoints](#-8-api-endpoints)
@@ -53,28 +54,17 @@
 
 ## 🌐 3. Live Demo (AWS EC2)
 
-The entire GigKavach ecosystem is hosted on a unified **AWS EC2 Production Server**.
+The project was deployed on an **AWS EC2** server for the hackathon. These links may no longer be online.
 
 - **🎨 Frontend Dashboard**: [http://13.51.165.52:3000](http://13.51.165.52:3000)
 - **🐍 Backend API Docs**: [http://13.51.165.52:8000/docs](http://13.51.165.52:8000/docs)
 - **📱 WhatsApp Bot**: Port 3001 (Internal Communication)
-- To chat with our agent send `HELP` to `+91 8792525542`
 
 ---
 
 ## 🎥 4. Demo Video
 
 [Click here to watch the full GigKavach walkthrough](https://1drv.ms/v/c/7bd7439be05079b7/IQDJxlimakBJQKvXDtoXzXlvAb_rSXevm4Kt59nV4PIHC6E?e=PCydFh)
-
----
-
-## 📸 5. Screenshots
-
-### 📊 Admin Dashboard
-![Dashboard](./screenshots/dashboard.png)
-
-### 🗺️ Live Disruption Heatmap
-![Heatmap](./screenshots/heatmap.png)
 
 ---
 
