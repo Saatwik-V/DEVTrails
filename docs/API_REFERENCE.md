@@ -492,7 +492,7 @@ All endpoints use standard HTTP status codes:
 
 ```bash
 # Database
-SUPABASE_URL=https://...supabase.co
+SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_KEY=eyJhbGc...
 
 # WhatsApp/SMS

@@ -35,7 +35,7 @@ cd frontend && npm install && npm run dev
 ```bash
 # Supabase (PostgreSQL database)
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+SUPABASE_KEY=your-supabase-anon-key
 
 # Twilio (WhatsApp + SMS)
 TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
