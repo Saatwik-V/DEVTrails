@@ -37,7 +37,7 @@ I also worked on the React dashboard, backend integration and the WhatsApp onboa
 
 ## Watch it
 
-https://github.com/user-attachments/assets/c0a9ec06-e782-43ed-9b68-72298f5b8bcb
+https://github.com/user-attachments/assets/dd7a5a84-449f-4ba2-ae3b-0d8261489939
 
 <sub>About 55 seconds: the problem, the approach, how it fits together, then a real run of 76 unit tests (the four test files that need no Supabase). Payouts run in test mode. The team's full product walkthrough is [here](https://1drv.ms/v/c/7bd7439be05079b7/IQDJxlimakBJQKvXDtoXzXlvAb_rSXevm4Kt59nV4PIHC6E?e=PCydFh).</sub>
 
