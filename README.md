@@ -31,7 +31,9 @@ I also worked on the React dashboard, backend integration and the WhatsApp onboa
 
 ## Watch it
 
-[A walkthrough of the full product](https://1drv.ms/v/c/7bd7439be05079b7/IQDJxlimakBJQKvXDtoXzXlvAb_rSXevm4Kt59nV4PIHC6E?e=PCydFh), recorded by the team for the hackathon. The dashboard has a judge console that triggers a disruption on demand.
+https://github.com/user-attachments/assets/c0a9ec06-e782-43ed-9b68-72298f5b8bcb
+
+<sub>About 55 seconds: the problem, the approach, how it fits together, then a real run of 76 unit tests (the four test files that need no Supabase). Payouts run in test mode. The team's full product walkthrough is [here](https://1drv.ms/v/c/7bd7439be05079b7/IQDJxlimakBJQKvXDtoXzXlvAb_rSXevm4Kt59nV4PIHC6E?e=PCydFh).</sub>
 
 ## Run it
 
