@@ -1,4 +1,7 @@
-<img src="docs/assets/banner.svg" width="100%" alt="GigKavach: income cover that pays delivery workers when weather and disruption cut their day short">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/assets/banner-phone.svg">
+  <img src="docs/assets/banner.svg" width="100%" alt="GigKavach: income cover that pays delivery workers when weather and disruption cut their day short">
+</picture>
 
 <p align="center">
 <br>
@@ -19,7 +22,10 @@ A delivery partner who cannot work through a storm or a smog day loses that day'
 
 ## How it works
 
-<img src="docs/assets/flow.svg" width="100%" alt="Signals feed a per pin code disruption index, then eligibility and fraud checks, then a payout, then the worker is told on WhatsApp">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/assets/flow-phone.svg">
+  <img src="docs/assets/flow.svg" width="100%" alt="Signals feed a per pin code disruption index, then eligibility and fraud checks, then a payout, then the worker is told on WhatsApp">
+</picture>
 
 The index has five layers so it keeps working when a feed fails: live weather and air-quality APIs, backup sources, news and alert-feed language extraction, platform congestion data, and a cache of the last good value.
 
